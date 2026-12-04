@@ -59,8 +59,9 @@ success.
 
 ## Docker
 
-The `Dockerfile` is a two-stage build (Node 24 Alpine): stage 1 installs deps
-and runs `npm run build`; stage 2 copies `.output/` and runs the SSR server.
+The `Dockerfile` is a two-stage build (Node 24 Alpine): stage 1 runs `npm ci`
+and `npm run build`; stage 2 copies `.output/` and runs the SSR server as the
+unprivileged `node` user.
 
 ```bash
 # Build the image
@@ -73,6 +74,15 @@ docker run --rm -p 3000:3000 portfolio
 Runtime env is set in the image: `HOST=0.0.0.0`, `PORT=3000`,
 `NODE_ENV=production`. `.dockerignore` keeps `node_modules`, `.output`, `.nuxt`,
 and `.git` out of the build context so the build is reproducible from source.
+
+## Production deploy
+
+`scripts/deploy.sh` builds the `linux/aarch64` image, pushes
+`ghcr.io/jothamhernandez/portfolio:latest`, and runs
+`kubectl rollout restart deploy portfolio -n portfolio`. It needs
+`docker login ghcr.io` and a kubectl context for the target cluster. It pushes
+to a live registry and restarts production, so only run it when the user asks
+to deploy.
 
 ## Config that affects deploys
 

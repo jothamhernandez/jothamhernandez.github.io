@@ -30,6 +30,10 @@ docker run -p 3000:3000 portfolio
 
 The image runs the Nitro server as the unprivileged `node` user.
 
+To build the arm64 image, push it to GHCR and restart the Kubernetes
+deployment, run `scripts/deploy.sh` (needs `docker login ghcr.io` and a
+configured `kubectl` context).
+
 ## Maintenance
 
 Run `npm audit` after dependency updates. `package.json` pins patched versions

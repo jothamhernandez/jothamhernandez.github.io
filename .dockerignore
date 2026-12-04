@@ -5,7 +5,6 @@ node_modules
 .data
 .cache
 dist
-build
 .env
 .env.*
 *.log
