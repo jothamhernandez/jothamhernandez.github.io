@@ -24,6 +24,18 @@ export default defineNuxtConfig({
     }
   },
   css: ['~/assets/css/main.css'],
+  routeRules: {
+    // Baseline security headers for every response
+    '/**': {
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+        'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
+      }
+    }
+  },
   vite: {
     plugins: [
       tailwindcss(),

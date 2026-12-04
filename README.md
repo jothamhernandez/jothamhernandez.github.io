@@ -1,75 +1,37 @@
-# Nuxt Minimal Starter
+# Jotham Hernandez — Portfolio
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Personal research portfolio built with Nuxt 4, Vue 3 and Tailwind CSS v4.
+Live at <https://www.jothamhernandez.com>.
 
-## Setup
+## Structure
 
-Make sure to install dependencies:
+- `app/data/*.json` — all site content (experience, projects, publications, …)
+- `app/pages/` — `index.vue` (main page), `cv.vue`, `privacy.vue`
+- `app/components/`, `app/plugins/`, `app/assets/css/main.css` — UI and styling
+- `public/` — static assets (portrait, project covers, OG image, robots.txt)
 
-```bash
-# npm
-npm install
+## Development
 
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+Requires Node.js 24.
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+npm ci          # install exact locked versions
+npm run dev     # http://localhost:3000
+npm run build   # production build in .output/
+npm run preview # serve the production build
 ```
 
-## Production
-
-Build the application for production:
+## Docker
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+docker build -t portfolio .
+docker run -p 3000:3000 portfolio
 ```
 
-Locally preview production build:
+The image runs the Nitro server as the unprivileged `node` user.
 
-```bash
-# npm
-npm run preview
+## Maintenance
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Run `npm audit` after dependency updates. `package.json` pins patched versions
+of transitive packages (`glob`, `minimatch`, `tar`) via `overrides`; drop an
+override once upstream ships the fix.

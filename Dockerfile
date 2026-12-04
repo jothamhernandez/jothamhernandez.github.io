@@ -1,37 +1,28 @@
 # Build stage
 FROM node:24-alpine AS build
-
-# Set working directory
 WORKDIR /src
 
-# Copy package management files
-COPY package*.json ./
+# Install exact dependency versions from the lockfile
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
 
-# Install dependencies
-RUN npm install
-
-# Copy project files
+# Copy project files and build the Nuxt application
 COPY . .
-
-# Build the Nuxt application
 RUN npm run build
 
 # Runtime stage
 FROM node:24-alpine AS runtime
-
-# Set working directory
 WORKDIR /app
 
-# Copy the build output from the build stage
-COPY --from=build /src/.output ./.output
+ENV HOST=0.0.0.0 \
+    PORT=3000 \
+    NODE_ENV=production
 
-# Expose the application port (default for Nuxt is 3000)
+# Only the self-contained Nitro output is needed at runtime
+COPY --from=build --chown=node:node /src/.output ./.output
+
+# Run as the unprivileged node user, not root
+USER node
 EXPOSE 3000
 
-# Set environment variables
-ENV HOST=0.0.0.0
-ENV PORT=3000
-ENV NODE_ENV=production
-
-# Run the application
 CMD ["node", ".output/server/index.mjs"]
